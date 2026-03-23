@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Payoff Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Mortgage Payoff Calculator</h1>
+    <p class="subtitle">See how extra monthly payments can save you money and shorten your loan.</p>
+
+    <form id="calculator-form" novalidate>
+      <div class="form-group">
+        <label for="loan-amount">Loan Amount ($)</label>
+        <input type="number" id="loan-amount" min="1" step="any" placeholder="300000" required>
+        <span class="error" id="loan-amount-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="interest-rate">Annual Interest Rate (%)</label>
+        <input type="number" id="interest-rate" min="0.01" step="any" placeholder="6.5" required>
+        <span class="error" id="interest-rate-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="loan-term">Loan Term (years)</label>
+        <input type="number" id="loan-term" min="1" step="1" placeholder="30" required>
+        <span class="error" id="loan-term-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="extra-payment">Extra Monthly Payment ($)</label>
+        <input type="number" id="extra-payment" min="0" step="any" value="0">
+        <span class="error" id="extra-payment-error"></span>
+      </div>
+
+      <button type="submit" id="calculate-btn">Calculate</button>
+    </form>
+
+    <section id="results" class="results hidden">
+      <h2>Results Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-label">Standard Monthly Payment</span>
+          <span class="summary-value" id="standard-payment"></span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Interest (Standard)</span>
+          <span class="summary-value" id="standard-interest"></span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Interest (Accelerated)</span>
+          <span class="summary-value" id="accelerated-interest"></span>
+        </div>
+        <div class="summary-card highlight">
+          <span class="summary-label">Interest Saved</span>
+          <span class="summary-value" id="interest-saved"></span>
+        </div>
+        <div class="summary-card highlight">
+          <span class="summary-label">Months Saved</span>
+          <span class="summary-value" id="months-saved"></span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Accelerated Payoff Time</span>
+          <span class="summary-value" id="accelerated-term"></span>
+        </div>
+      </div>
+
+      <h2>Amortization Schedule</h2>
+      <div class="table-tabs">
+        <button class="tab-btn active" data-tab="standard-table">Standard</button>
+        <button class="tab-btn" data-tab="accelerated-table">Accelerated</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="standard-table" class="amortization-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Payment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Extra</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <table id="accelerated-table" class="amortization-table hidden">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Payment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Extra</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/calculator.js"></script>
+</body>
+</html>
